@@ -1,0 +1,4 @@
+interface:
+  display_name: "Harmony OS 屎山之巅"
+  short_description: "用真实案例排查鸿蒙 Stage 应用的交互、数据与构建问题"
+  default_prompt: "用 $harmonyos-deveco-field-guide 根据当前工程和首条异常排查，说明证据、最小修法与复验范围。"
