@@ -1,6 +1,6 @@
 ---
 name: harmonyos-deveco-field-guide
-description: 用于开发、排错和审查 HarmonyOS 鸿蒙 Stage 应用。处理 ArkTSCheck、ArkUI 状态与焦点、RichEditor 中文输入与串文、HdsTabs、折叠屏和键盘、文件授权与保存、端侧 AI 数据范围、TaskPool 过期结果、DevEco Studio / Hvigor / HDC 构建和设备验证。Use for HarmonyOS Stage app debugging and implementation. 不处理 Android、通用服务器或小艺技能发布。
+description: 用于开发、排错和审查 HarmonyOS 鸿蒙 Stage 应用。处理 ArkTSCheck、ArkUI 状态与焦点、RichEditor 中文输入与串文、HdsTabs、折叠屏和键盘、文件授权与保存、端侧 AI 数据范围、TaskPool 过期结果、DevEco Studio / Hvigor / HDC 构建和设备验证、云测结果判读和 IAP 沙盒状态核对。Use for HarmonyOS Stage app debugging and implementation. 不处理 Android、通用服务器或小艺技能发布。
 ---
 
 # Harmony OS 屎山之巅 · 鸿蒙开发避坑指南
@@ -16,13 +16,14 @@ description: 用于开发、排错和审查 HarmonyOS 鸿蒙 Stage 应用。处�
 | 接手工程、ArkTSCheck、示例抄来编不过 | [工程与语言](references/arkts.md) | 当前产品用哪个 SDK，报错发生在哪个阶段 |
 | IDE 绿、终端红、旧包、签名或磁盘增长 | [构建](references/deveco.md) | 入口实际落在哪个工程 |
 | HDC 断连、装后没变化、切屏崩、录屏 | [设备](references/device.md) | 主机、连接、进程谁先失效 |
+| 云测选不到设备、通过但有警告、试听无声 | [设备 H4–H6](references/device.md) | 选机组合、分项终态、真实音频输出 |
 | 悬浮栏没光、点透、选错页 | [HDS 导航](references/dock.md) | 材质、命中、页面选择分别观察 |
-| 键盘遮挡、列表掉焦、折叠后错位 | [窗口与状态](references/window.md) | 实例重建、焦点转移还是坐标变了 |
-| 切篇串文、拼音落盘、附件消失、撤销错位 | [编辑器](references/editor.md) | 先看哪个事件首次携带不该写入的内容 |
+| 键盘遮挡、列表掉焦、展开贴底、按钮截字 | [窗口与状态](references/window.md) | 实例重建、焦点转移还是坐标变了 |
+| 切篇串文、拼音落盘、首字错位、附件消失、撤销错位 | [编辑器](references/editor.md) | 先看哪个事件首次携带不该写入的内容 |
 | Picker 重开失败、只读仍写、草稿覆盖、同名链接 | [文件与保存](references/storage.md) | 权限、目标身份、版本分别比对 |
 | 本地搜索、AI 外发、迟到的模型结果 | [端侧数据](references/data.md) | 哪个来源进入了哪次请求 |
 | 首帧空白、异步结果倒退、TaskPool 卡顿 | [异步与性能](references/performance.md) | 分开算等待、计算与呈现 |
-| 要给出验收结论、投稿或整理证据 | [证据模板](references/evidence.md) | 哪条结论能由哪份记录支持 |
+| IAP 价格保存与草稿、验收结论、投稿和取证 | [证据模板](references/evidence.md) | 哪条结论能由哪份记录支持 |
 
 ## 工作约定
 
