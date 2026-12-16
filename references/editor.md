@@ -57,3 +57,26 @@
 回退优先保留防错写检查，缩小复用或增量更新范围。验收记录单列正常、拒绝删除、迟到回调、快速切回、中文组合输入、硬件键盘和复杂附件。
 
 来源　[RichEditor](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-richeditor)，按控制器类别核对 `deleteSpans`、`getSpans`、`onWillChange`、`RichEditorChangeValue` 与 `previewText`。API 声明不能证明事件时序。
+
+## E4　点了正文，键盘弹出后第一个字却插到标题
+
+**历史观察**　API 26 三折叠模拟器上，原生富文本控件里标题和正文分段显示。键盘收起时点正文中部，两次首次中文输入都落在标题。旧代码见选区起止相等就返回。起止相等只说明没有选中一段文字，无法证明光标已到本次点击处。一次延后读取仍停在原位置，另一次位置变了。等一段固定时间没有可靠的成功信号。
+
+**按顺序排查**
+
+1. 在同一编辑器输入两段合成文字，把光标留在首段。收键盘，点第二段中间，确认一个汉字。对照键盘已开、鼠标、非空选区以及正在拼音预编辑的状态。若标题和正文是两个控件，先查谁实际获焦。
+2. 记录点击前的选区、控件内命中位置、放置光标的返回值和第一次实际修改的范围。若命中就错，先核对坐标原点和单位。若命中正确但提交错，检查之后是否有滚动、重排、旧选区恢复或焦点转移。
+3. 查目标 SDK 的 `component/text_common.d.ts`。本次核对的 `LayoutManager.getCharacterPositionAtCoordinate` 接收相对控件的 px 坐标。事件若给的是局部 vp，使用所属 UIContext 转换一次。已是局部 px 时不再换算。管理器未绑定可能返回 `undefined`，不能当作文首。
+4. 两参数签名自 API 24 提供。核对的 API 26 SDK 另有可传 `TextEncoding` 的签名，默认 `TEXT_ENCODING_UTF8`。本例下游使用 UTF-16 偏移，显式选 `TextEncoding.TEXT_ENCODING_UTF16`。旧 SDK 先查其实际声明和可用映射方式，不照搬第三参数。
+
+| 只取光标前面的纯文本 | UTF-8 字节 | UTF-16 码元 |
+| --- | ---: | ---: |
+| `AB` | 2 | 2 |
+| `中A` | 4 | 2 |
+| `中🌊A` | 8 | 4 |
+
+**两个独立问题**　即使纯英文也可能因为提前返回而没有移动光标。英文表现正常又不能排除中文的索引偏差。表中只演示纯文本计数，含图片、占位符、组合字符时另查原生范围与源文映射。
+
+**项目做法**　只在需要接管首次触屏落点或收起已有选区时介入。保留链接、表格、拖动和预览自己的处理，组合输入期间不强移光标。`setCaretOffset` 成功才同步上层选区。失败时不要发布虚假的新位置。若干扰原生选择，撤掉额外的触摸接管并保留诊断。
+
+**复验范围**　同一模拟器两处中文插入位置正确，撤销恢复。表情只做过主机对照。真机、长按、不同输入法、原生表情和保存重开仍需补测。参见[文本通用接口](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-text-common)与[富文本控制器](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-richeditor)。部分版本的文档只列两参数签名，第三参数以安装的 SDK 声明和编译结果为准。

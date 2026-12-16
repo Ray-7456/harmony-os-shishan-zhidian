@@ -99,3 +99,45 @@ trial('T3  同一篇重新打开也会收到旧请求', () => {
   assert.equal(render(false), '旧');
   assert.equal(render(true), '新');
 });
+
+trial('E4  英文样本会掩盖字节与码元的错位', () => {
+  for (const [prefix, bytes, units] of [['AB', 2, 2], ['中A', 4, 2], ['中🌊A', 8, 4]]) {
+    assert.equal(Buffer.byteLength(prefix, 'utf8'), bytes);
+    assert.equal(prefix.length, units);
+    const text = prefix + '后续还有文字';
+    const insert = at => text.slice(0, at) + '新' + text.slice(at);
+    assert.equal(insert(units), prefix + '新后续还有文字');
+    assert.equal(insert(bytes) === insert(units), bytes === units);
+  }
+});
+
+trial('W4  已有留白、浮窗和键盘分别对照', () => {
+  // 本实验采用一个示例产品的间距策略，数值并非平台要求。
+  function extra(fullScreen, keyboard, occupied, existing) {
+    if (keyboard || (!fullScreen && occupied === 0)) return 0;
+    return Math.max(0, Math.max(28, occupied) + 4 - existing);
+  }
+  assert.equal(extra(true, false, 0, 12), 20);
+  assert.equal(extra(false, false, 42, 12), 34);
+  assert.equal(extra(true, false, 0, 36), 0);
+  assert.equal(extra(false, false, 0, 12), 0);
+  assert.equal(extra(true, true, 42, 12), 0);
+});
+
+trial('H5  已执行项全通过仍可能有设备无结果', () => {
+  // 模拟报告把分项结果和总览百分比分开提供。保留原值，不猜平台的分母。
+  function inspect(finished, shownRate, rows) {
+    return {
+      waiting: !finished,
+      rate: shownRate,
+      noResult: rows.filter(row => row === 'platform-error' || row === '--').length,
+      warnings: rows.filter(row => row === 'warning').length
+    };
+  }
+  assert.deepEqual(inspect(false, null, []),
+    { waiting: true, rate: null, noResult: 0, warnings: 0 });
+  assert.deepEqual(inspect(true, 1, ['pass', 'pass', 'platform-error']),
+    { waiting: false, rate: 1, noResult: 1, warnings: 0 });
+  assert.deepEqual(inspect(true, null, ['pass', 'warning', '--']),
+    { waiting: false, rate: null, noResult: 1, warnings: 1 });
+});

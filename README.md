@@ -1,44 +1,130 @@
 # ![山顶插旗的像素表情](assets/summit.svg) Harmony OS 屎山之巅
 
-**鸿蒙开发避坑指南 · 给用 AI 写鸿蒙应用的人，也给实际动手的 Agent。** 中文 · Stage / ArkTS / ArkUI · v0.2.0 · 2026-12-16 · [MIT](LICENSE)
+**给用 AI 写鸿蒙应用的人，一份可以直接交给编程助手的中文排错指南。**
 
-拼音还在候选栏里，文件为什么多了一个 `n`？在 B 目录里构建，手机上怎么还是 A？一个标签明明透明了，怎么还能点？这里把本地优先笔记应用开发中遇到的问题拆成可以自己验证的小实验。
+拼音还没选词，文件里怎么多了一个 `n`？在 B 目录里构建，手机上怎么还是 A 的包？云测显示 100%，为什么还有机型没跑完？
 
-[工程与语言](references/arkts.md) · [构建](references/deveco.md) · [设备](references/device.md) · [悬浮导航](references/dock.md) · [键盘与窗口](references/window.md) · [编辑器](references/editor.md) · [文件](references/storage.md) · [AI 外发](references/data.md) · [性能](references/performance.md) · [复验](references/evidence.md)
+这里记录了一个本地优先笔记应用在手机、平板、折叠屏和二合一设备上的开发经验。每篇从用户能看见的现象出发，给出第一处值得检查的状态、能推翻当前猜测的对照，以及修完后要再走一遍的操作。
 
-## ![小虫](assets/bug.svg) 先试一个问题
+**[下载 Skill · v0.2.1](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.2.1/harmonyos-deveco-field-guide-v0.2.1.zip)**　·　[下载单篇 Markdown](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.2.1/HarmonyOS-DevEco-Guide-v0.2.1.md)　·　[查看更新](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/tag/v0.2.1)　·　[MIT](LICENSE)
 
-> 新建乙，键入“白塔”，重开后发现甲的末段也在乙里。要不要每次切篇都销毁编辑器？
+HarmonyOS Stage · ArkTS / ArkUI · 10 个专题 · 34 个编号场景 · 8 组离线实验
 
-先把同一次操作的四份证据排成一行。假设得到下面这组**合成记录**。
+## ![小虫](assets/bug.svg) 你卡在哪一步？
 
-| 目标文档 | 放行输入前的原生内容 | 首次待写快照 | 冷开文件 |
+| 你遇到的现象 | 先检查什么 | 去哪里看 |
+| --- | --- | --- |
+| 复制了示例，TypeScript 测试能跑，ArkTSCheck 报错 | 正在构建的 product、实际导入、SDK 声明与规则名 | [工程与语言 A1–A3](references/arkts.md) |
+| IDE 能编译，终端找不到 Java，换了工作树还拿到旧包 | 包装脚本从哪里算工程根，最终进程在哪里运行 | [DevEco 与 Hvigor B1–B3](references/deveco.md) |
+| HDC 断连、折叠机不可选、云测有警告、试听没声音 | 连接、安装、应用进程和各机型实际执行结果 | [设备与云测 H1–H6](references/device.md) |
+| 悬浮栏没光、隐藏后还能点、关闭搜索后选错页 | 材质类型、后代命中和页面选择分别记录 | [HdsTabs 导航 D1–D4](references/dock.md) |
+| 键盘遮住输入框、列表掉焦、展开后按钮贴底或截字 | 实际窗口、焦点归属、系统避让与容器已有间距 | [窗口与键盘 W1–W5](references/window.md) |
+| 新文档混入旧内容、拼音落盘、点正文却写进标题 | 原生内容、选区、预编辑事务与第一次写入快照 | [RichEditor E1–E4](references/editor.md) |
+| 选完目录能读，重启失权，或保存后文字倒退 | URI 授权、文件身份、写入顺序与独立回读 | [文件与保存 F1–F3](references/storage.md) |
+| 私有内容出现在 AI 摘要里，切篇后旧回答覆盖新回答 | 派生来源、实际请求内容、接收方与结果归属 | [端侧数据 P1–P3](references/data.md) |
+| 加了 TaskPool 还是卡，拖一下画布才显示 | 输入编码、后台计算、结果应用与第一帧分别计时 | [异步与性能 T1–T3](references/performance.md) |
+| 想写复现报告，或分不清 IAP 价格回执与商品状态 | 哪项证据能支持哪条结论，还缺什么对照 | [复验与贡献模板](references/evidence.md) |
+
+刚接手工程，建议从 [A1 找实际入口](references/arkts.md) 开始，接着用 [B2 对照工作树](references/deveco.md)，最后按 [H1 核实设备上的包](references/device.md)。
+
+## 同一个症状，为什么可能要修两个地方？
+
+> 在甲里写“红桥”，新建空白的乙，输入“白塔”。重开乙却看到了“红桥白塔”。每次切篇都得销毁编辑器吗？
+
+先把同一轮操作的状态排在一起。下面两行使用虚构数据，最后一列之前的差异决定先查哪里。
+
+| 乙允许输入前 | 乙首次待写快照 | 冷开乙的原件 | 优先排查 |
 | --- | --- | --- | --- |
-| 乙，空 | 甲的末段 | 甲的末段＋白塔 | 甲的末段＋白塔 |
-| 乙，空 | 空 | 白塔 | 甲的末段＋白塔 |
+| 红桥 | 红桥白塔 | 红桥白塔 | 放行前就有旧字。查清空是否生效、旧回调是否仍能修改新实例 |
+| 空 | 白塔 | 红桥白塔 | 快照正确。查写入目标、追加模式，以及旧任务是否晚于新任务落盘 |
 
-第一行应检查清空结果和旧回调。第二行先查写入的目标、模式与迟到任务。对第二行反复重建编辑器会浪费时间。[看完整对照](references/editor.md) · [检查保存路径](references/storage.md)
+如果原件只有“白塔”，旁阅却多了“红桥”，就沿读取缓存和文档身份继续查。试着让 Agent 找到**第一次出错的状态**，再决定要不要重建组件。
 
-## ![手册](assets/book.svg) 怎么用
+[看编辑器的失败对照](references/editor.md) · [看保存竞争的反例](references/storage.md) · [读可运行的实验源码](examples/lab.mjs)
 
-1. **直接阅读**。打开 [按症状导航](SKILL.md)，选择最接近的现象。正在起步可按 [看懂工程](references/arkts.md) → [确认构建](references/deveco.md) → [验证设备](references/device.md) 顺序读。
-2. **作为 Skill**。[下载打包版](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/latest)，解压后保留整个 `harmonyos-deveco-field-guide` 目录，让 `SKILL.md` 与 `references/` 同级。GitHub 下载的仓库目录名与技能名不同，安装时将副本命名为 `harmonyos-deveco-field-guide`。按宿主支持的技能目录安装，例如项目内 `.agents/skills/harmonyos-deveco-field-guide/SKILL.md`。先备份同名旧版，避免两版混用。打开新会话，检查技能列表并要求它说出选中的参考文件。宿主若不支持发现，直接提供入口和对应章节。移除所复制的独立目录即可卸载。
-3. **离线实验**。安装 Skill 无需 Node。想看故障对照时，在本目录用 Node.js 22 运行 `node examples/lab.mjs`。它只操作内存中的虚构样本，无 npm 依赖、无网络、无设备访问。[实验与验收](references/evidence.md)
+## ![手册](assets/book.svg) 怎么装，怎么用
 
-### 两条可以直接试的请求
+### 直接阅读
+
+点上方目录即可。想离线翻阅可下载单篇 Markdown，包含十个专题。阅读不需要开发环境、模型密钥或原项目。单篇版供人阅读，安装 Agent 请用 ZIP。
+
+### 作为 Agent Skill
+
+1. 下载本页的 Skill 压缩包，解压得到 `harmonyos-deveco-field-guide` 文件夹。使用 GitHub 的 Source code 下载时，需把解压后的仓库目录改成这个技能名。
+2. 把整个文件夹复制到宿主的技能目录。例如使用项目级 `.agents/skills/` 时，目录结构如下。已装旧版请先备份并整体替换，避免新旧章节混用。
+3. 打开新会话，显式调用技能，让它先说出选择的参考章节。宿主不支持 Skill 时，可直接提供 [SKILL.md](SKILL.md) 和对应章节。
 
 ```text
-用 $harmonyos-deveco-field-guide 检查这个鸿蒙项目。先只读，告诉我实际
-构建入口、产品和 SDK。找出首条错误属于哪一步，列出一个能推翻你判断的观察。
+.agents/skills/harmonyos-deveco-field-guide/
+├── SKILL.md              入口与问题分流
+├── agents/openai.yaml    展示信息
+├── references/           十个专题
+├── examples/lab.mjs      可选的离线实验
+├── assets/               像素图标
+├── README.md
+└── LICENSE
 ```
+
+安装无需执行脚本。排查真实工程时，编译、设备连接和云测仍需对应工具与授权。移除复制进去的技能目录即可卸载。
+
+### 三条可以直接试的提示词
+
+**第一次接手工程**
 
 ```text
-用 $harmonyos-deveco-field-guide 排查中文候选落盘。允许修改当前工程和跑
-宿主测试，不操作设备。先做失败对照，说明哪些步骤还需要真实输入法。
+用 $harmonyos-deveco-field-guide 只读检查这个鸿蒙项目。沿一次保存操作
+找出实际页面、写入入口和构建产品。列出你看到的文件依据和还不能确认的环节。
 ```
 
-## ![对勾](assets/pass.svg) 本版范围
+**修一个输入问题**
 
-v0.1.1 的导航、切篇、AI、构建与证据五篇已重写。新增 ArkTS、窗口、文件、设备和性能专题，以及可运行的离线对照。案例主要取自目标与兼容 SDK 均为 26.0.0 的 Stage 工程，个别历史记录另标范围。无需原项目、记忆插件、账号或私有文档。文内“历史”只描述过去的局部记录，发布本指南没有重跑应用构建或真机验收。
+```text
+用 $harmonyos-deveco-field-guide 排查键盘收起后点正文，首字却落到标题。
+先区分坐标、编码和焦点时序。允许改当前工程和跑宿主测试，不操作设备。
+修完给我中文、表情、已有选区和输入法预编辑的回归步骤。
+```
 
-这是独立社区资料。许可覆盖本仓库中作者有权授权的内容。链接指向的第三方材料保留各自权利。欢迎按[案例模板与评测题](references/evidence.md)提交脱敏复现，尤其欢迎能推翻现有解释的反例。
+**复查云测报告**
+
+```text
+用 $harmonyos-deveco-field-guide 检查这份脱敏云测结果。
+按构建和机型列出已完成、警告、执行错误和未测项。
+说明哪些结论能写进发布说明，不要重新提交任务。
+```
+
+## ![对勾](assets/pass.svg) 在本地跑一次故障对照
+
+在解压的技能目录或仓库根目录，用 Node.js 22 执行以下命令。无需 npm 安装。
+
+```bash
+node examples/lab.mjs
+```
+
+预期输出 **8 行 PASS**。脚本只在内存中使用虚构数据，不联网、不访问设备、不读写用户笔记。
+
+| 实验 | 你能观察到的差异 |
+| --- | --- |
+| E1、E2、E4 | 清空被拒后继续输入，临时拼音与正式英文，以及中文和表情在 UTF-8 与 UTF-16 下的位置差异 |
+| F2、T3 | 忽略旧回执仍可能留下旧文件，同一文档重新打开也能收到过期结果 |
+| P1 | 同名前缀、间接来源和过期预览如何影响发送范围 |
+| W4、H5 | 已有留白重复叠加，以及云测总览与单机结果不一致 |
+
+这些实验检验的是简化模型。实际输入法、渲染、文件提供方、云测平台和真机行为要另行验证。每组的适用范围见[实验说明](references/evidence.md)。
+
+## v0.2.1 更新了什么
+
+2026-12-16 · 从 28 个编号场景扩充到 34 个，离线实验从 5 组增加到 8 组。
+
+- **云测与音频**　补充选机组合、报告终态、折叠屏录像判读，以及试听有播放状态却听不到声音的检查顺序。
+- **编辑与布局**　补充首次触屏落点、键盘收起后的浮层避让，以及布局树有完整文字但画面已截断的对照。
+- **平台回执**　用沙盒商品说明如何分别核对价格保存、审核和生效状态。
+
+## 证据范围与贡献
+
+案例主要来自目标与兼容 SDK 均为 26.0.0 的 Stage 工程。单个接口的起始版本、设备能力和使用限制请看对应章节。遇到其他 SDK 版本，先核对本机声明。文中的历史观察只覆盖当时记录的设备与操作，故障注入只证明指定路径存在风险。
+
+欢迎[提交踩坑记录或勘误](https://github.com/Ray-7456/harmony-os-shishan-zhidian/issues/new?template=case.md)。请附上 SDK、设备形态、最小合成输入、操作顺序、预期、实际和复现次数。若能提供一个推翻现有解释的反例，请一并写上。
+
+请先移除真实正文、账号、令牌、设备标识、签名材料、私有路径和原始日志。截图也要检查通知、输入法候选与最近任务。更多细节见[贡献模板与评测题](references/evidence.md)。
+
+独立社区项目，采用 [MIT License](LICENSE)。外部文档和示例保留各自的权利。
