@@ -34,3 +34,11 @@
 - 如果仅凭切换文档 ID 过滤，甲 → 乙 → 甲仍会误收第一次甲的回调。对写盘任务别直接套用丢弃策略，另看[保存顺序](storage.md)。
 
 来源　[TaskPool](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-taskpool)。工坊 `features/devpractices/src/main/ets/view/ImagePreview.ets` 中的 `saveWebpTask` 可用于对照并发函数和调用点。计时分段与发布策略属于工程建议。
+
+<a id="t4"></a>
+
+## T4　Node 脚本能跑，原生构建却拒绝并发入口
+
+**历史观察**　API 26 工程的 es2abc 在构建时拒绝 @Concurrent 入口直接引用同模块的辅助类，报错指出只允许导入变量或局部变量。将处理函数独立放在另一个模块，由并发入口 import 后调用，且在工作线程内构造处理对象，下一次构建成功。
+
+**最小对照**　写一个处理合成文本长度的任务。版本 A 在并发入口直接 new 同文件定义的处理类；版本 B 调用从另一模块导入的处理函数。输入和返回数据保持相同。分别跑目标 SDK 的 ArkTS 构建，再在获准设备上执行任务、核对返回及异常。宿主断言可保留业务结果，编译通过只证明该入口能构建。实际任务还应检查参数能否跨线程传递。[华为 TaskPool 简介](https://developer.huawei.com/consumer/en/doc/doccenter-capabilities/taskpool-introduction)

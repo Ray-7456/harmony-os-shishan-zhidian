@@ -8,7 +8,7 @@
 
 **[下载 Skill · v0.2.1](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.2.1/harmonyos-deveco-field-guide-v0.2.1.zip)**　·　[下载单篇 Markdown](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.2.1/HarmonyOS-DevEco-Guide-v0.2.1.md)　·　[查看更新](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/tag/v0.2.1)　·　[MIT](LICENSE)
 
-HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 34 个编号场景 · 8 组离线实验
+HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 43 个编号场景 · 8 组离线实验
 
 ## ![小虫](assets/bug.svg) 你卡在哪一步？
 
@@ -17,13 +17,13 @@ HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 34 个编号场景 · 8 组�
 | 开发前要给按钮留多大热区，折叠屏宫格该按 40% 还是 50% | 对照设备、窗口、标准条款和体检工具版本 | [华为量化要求与边界样例](references/huawei-rules.md) |
 | 复制了示例，TypeScript 测试能跑，ArkTSCheck 报错 | 正在构建的 product、实际导入、SDK 声明与规则名 | [工程与语言 A1–A3](references/arkts.md) |
 | IDE 能编译，终端找不到 Java，换了工作树还拿到旧包 | 包装脚本从哪里算工程根，最终进程在哪里运行 | [DevEco 与 Hvigor B1–B3](references/deveco.md) |
-| HDC 断连、折叠机不可选、云测有警告、试听没声音 | 连接、安装、应用进程和各机型实际执行结果 | [设备与云测 H1–H6](references/device.md) |
+| 自检旧问题复发、签包校验失败、云测有警告或启动画面异常 | 报告和当前候选包是否对应，实际设备执行到哪一步 | [设备、云测与自检 H1–H9](references/device.md) |
 | 悬浮栏没光、隐藏后还能点、关闭搜索后选错页 | 材质类型、后代命中和页面选择分别记录 | [HdsTabs 导航 D1–D4](references/dock.md) |
-| 键盘遮住输入框、列表掉焦、展开后按钮贴底或截字 | 实际窗口、焦点归属、系统避让与容器已有间距 | [窗口与键盘 W1–W5](references/window.md) |
-| 新文档混入旧内容、拼音落盘、点正文却写进标题 | 原生内容、选区、预编辑事务与第一次写入快照 | [RichEditor E1–E4](references/editor.md) |
+| 键盘遮住输入框、列表掉焦、展开后按钮贴底或截字 | 实际窗口、焦点归属、系统避让与容器已有间距 | [窗口与键盘 W1–W8](references/window.md) |
+| 正文串文、首字错位、视频回退黑屏、PDF 高亮消失 | 原生内容、选区、预编辑事务与第一次写入快照 | [编辑器与附件 E1–E6](references/editor.md) |
 | 选完目录能读，重启失权，或保存后文字倒退 | URI 授权、文件身份、写入顺序与独立回读 | [文件与保存 F1–F3](references/storage.md) |
 | 私有内容出现在 AI 摘要里，切篇后旧回答覆盖新回答 | 派生来源、实际请求内容、接收方与结果归属 | [端侧数据 P1–P3](references/data.md) |
-| 加了 TaskPool 还是卡，拖一下画布才显示 | 输入编码、后台计算、结果应用与第一帧分别计时 | [异步与性能 T1–T3](references/performance.md) |
+| 加了 TaskPool 还是卡，或 ArkTS 构建拒绝并发入口 | 输入编码、后台计算、结果应用与第一帧分别计时 | [异步与性能 T1–T4](references/performance.md) |
 | 想写复现报告，或分不清 IAP 价格回执与商品状态 | 哪项证据能支持哪条结论，还缺什么对照 | [复验与贡献模板](references/evidence.md) |
 
 刚接手工程，建议从 [A1 找实际入口](references/arkts.md) 开始，接着用 [B2 对照工作树](references/deveco.md)，最后按 [H1 核实设备上的包](references/device.md)。
@@ -111,6 +111,12 @@ node examples/lab.mjs
 | W4、H5 | 已有留白重复叠加，以及云测总览与单机结果不一致 |
 
 这些实验检验的是简化模型。实际输入法、渲染、文件提供方、云测平台和真机行为要另行验证。每组的适用范围见[实验说明](references/evidence.md)。
+
+## 最近加入的排查案例
+
+- [商家自检严重项复发](references/device.md#h7)从报告回查当前签包、合入提交和回归用例。
+- [重签包核验](references/device.md#h8)与[桌面启动对照](references/device.md#h9)分别记录输入输出参数和启动入口。
+- [搜索拒焦与弹层](references/window.md#refs-interaction)、[视频与 PDF](references/editor.md#e5)、[TaskPool 构建](references/performance.md#t4)附合成输入与复测边界。
 
 ## v0.2.1 更新了什么
 
