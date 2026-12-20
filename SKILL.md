@@ -1,6 +1,6 @@
 ---
 name: harmonyos-deveco-field-guide
-description: 用于开发、排错和审查 HarmonyOS 鸿蒙 Stage 应用。处理 ArkTSCheck、ArkUI 状态与焦点、RichEditor 中文输入与串文、HdsTabs、折叠屏和键盘、文件授权与保存、端侧 AI 数据范围、TaskPool 过期结果、DevEco Studio / Hvigor / HDC 构建和设备验证、云测结果判读和 IAP 沙盒状态核对。Use for HarmonyOS Stage app debugging and implementation. 不处理 Android、通用服务器或小艺技能发布。
+description: 用于开发、排错和审查 HarmonyOS 鸿蒙 Stage 应用。按华为 UX 标准和 AppAnalyzer 版本核对布局与性能阈值。处理 ArkTSCheck、ArkUI 状态与焦点、RichEditor 中文输入与串文、HdsTabs、折叠屏和键盘、文件授权与保存、端侧 AI 数据范围、TaskPool 过期结果、DevEco Studio / Hvigor / HDC 构建和设备验证、云测结果判读和 IAP 沙盒状态核对。Use for HarmonyOS Stage app debugging and implementation. 不处理 Android、通用服务器或小艺技能发布。
 ---
 
 # Harmony OS 屎山之巅 · 鸿蒙开发避坑指南

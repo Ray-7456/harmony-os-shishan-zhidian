@@ -6,9 +6,9 @@
 
 这里记录了一个本地优先笔记应用在手机、平板、折叠屏和二合一设备上的开发经验。每篇从用户能看见的现象出发，给出第一处值得检查的状态、能推翻当前猜测的对照，以及修完后要再走一遍的操作。
 
-**[下载 Skill · v0.2.1](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.2.1/harmonyos-deveco-field-guide-v0.2.1.zip)**　·　[下载单篇 Markdown](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.2.1/HarmonyOS-DevEco-Guide-v0.2.1.md)　·　[查看更新](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/tag/v0.2.1)　·　[MIT](LICENSE)
+**[下载 Skill · v0.3.0](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.3.0/harmonyos-deveco-field-guide-v0.3.0.zip)**　·　[下载单篇 Markdown](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.3.0/HarmonyOS-DevEco-Guide-v0.3.0.md)　·　[查看更新](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/tag/v0.3.0)　·　[MIT](LICENSE)
 
-HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 43 个编号场景 · 8 组离线实验
+HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 43 个编号场景 · 11 组离线实验
 
 ## ![小虫](assets/bug.svg) 你卡在哪一步？
 
@@ -20,13 +20,25 @@ HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 43 个编号场景 · 8 组�
 | 自检旧问题复发、签包校验失败、云测有警告或启动画面异常 | 报告和当前候选包是否对应，实际设备执行到哪一步 | [设备、云测与自检 H1–H9](references/device.md) |
 | 悬浮栏没光、隐藏后还能点、关闭搜索后选错页 | 材质类型、后代命中和页面选择分别记录 | [HdsTabs 导航 D1–D4](references/dock.md) |
 | 键盘遮住输入框、列表掉焦、展开后按钮贴底或截字 | 实际窗口、焦点归属、系统避让与容器已有间距 | [窗口与键盘 W1–W8](references/window.md) |
-| 正文串文、首字错位、视频回退黑屏、PDF 高亮消失 | 原生内容、选区、预编辑事务与第一次写入快照 | [编辑器与附件 E1–E6](references/editor.md) |
+| 正文串文、首字错位、视频回退黑屏、PDF 高亮消失 | 先区分正文写入、播放器实例切换和文档重绘 | [编辑器与附件 E1–E6](references/editor.md) |
 | 选完目录能读，重启失权，或保存后文字倒退 | URI 授权、文件身份、写入顺序与独立回读 | [文件与保存 F1–F3](references/storage.md) |
 | 私有内容出现在 AI 摘要里，切篇后旧回答覆盖新回答 | 派生来源、实际请求内容、接收方与结果归属 | [端侧数据 P1–P3](references/data.md) |
-| 加了 TaskPool 还是卡，或 ArkTS 构建拒绝并发入口 | 输入编码、后台计算、结果应用与第一帧分别计时 | [异步与性能 T1–T4](references/performance.md) |
+| 加了 TaskPool 还是卡，或 ArkTS 构建拒绝并发入口 | 编译失败先查并发入口引用，卡顿再分段计时 | [异步与性能 T1–T4](references/performance.md) |
 | 想写复现报告，或分不清 IAP 价格回执与商品状态 | 哪项证据能支持哪条结论，还缺什么对照 | [复验与贡献模板](references/evidence.md) |
 
 刚接手工程，建议从 [A1 找实际入口](references/arkts.md) 开始，接着用 [B2 对照工作树](references/deveco.md)，最后按 [H1 核实设备上的包](references/device.md)。
+
+## 先试一个数字相同、结论不同的例子
+
+同一次点击，离手后 90 ms 界面开始变化，1000 ms 时转场页占位符全部加载完成。报告该怎么读？
+
+| 查哪一项 | 实测 | 对照结果 |
+| --- | ---: | --- |
+| AppAnalyzer 表 2 的点击响应 | 90 ms | 在 100 ms 以内 |
+| 表 2 的点击完成 | 1000 ms | 超过 900 ms |
+| 旧表 10、13 的点击完成 | 1000 ms | 在 1600 ms 以内 |
+
+这组数据是合成示例。先看报告采用的工具版本、检测项和计时终点，再判断是否达标。[查版本和适用设备](references/huawei-rules.md#analyzer) · [看边界实验](examples/lab.mjs)
 
 ## 同一个症状，为什么可能要修两个地方？
 
@@ -47,7 +59,7 @@ HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 43 个编号场景 · 8 组�
 
 ### 直接阅读
 
-上方目录包含最新专题。v0.2.1 的单篇 Markdown 下载版收录当时的十个专题。阅读不需要开发环境、模型密钥或原项目。单篇版供人阅读，安装 Agent 请用 ZIP。
+单篇 Markdown 收录本版全部 11 个专题，目录可在支持 HTML 锚点的阅读器中跳转。阅读不需要开发环境、模型密钥或原项目。单篇版供人阅读，安装 Agent 请用 ZIP。
 
 ### 作为 Agent Skill
 
@@ -68,7 +80,7 @@ HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 43 个编号场景 · 8 组�
 
 安装无需执行脚本。排查真实工程时，编译、设备连接和云测仍需对应工具与授权。移除复制进去的技能目录即可卸载。
 
-### 三条可以直接试的提示词
+### 四条可以直接试的提示词
 
 **第一次接手工程**
 
@@ -83,6 +95,14 @@ HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 43 个编号场景 · 8 组�
 用 $harmonyos-deveco-field-guide 排查键盘收起后点正文，首字却落到标题。
 先区分坐标、编码和焦点时序。允许改当前工程和跑宿主测试，不操作设备。
 修完给我中文、表情、已有选区和输入法预编辑的回归步骤。
+```
+
+**核对折叠屏布局**
+
+```text
+用 $harmonyos-deveco-field-guide 检查这个折叠屏宫格。屏高 1000 vp，单行图片
+高 450 vp。分别列出大屏设计标准和 AppAnalyzer 的适用条件、计算结果和依据。
+如果设备或工具版本未知，明确还缺哪些信息。
 ```
 
 **复查云测报告**
@@ -101,7 +121,7 @@ HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 43 个编号场景 · 8 组�
 node examples/lab.mjs
 ```
 
-预期输出 **8 行 PASS**。脚本只在内存中使用虚构数据，不联网、不访问设备、不读写用户笔记。
+预期输出 **11 行 PASS**。脚本只在内存中使用虚构数据，不联网、不访问设备、不读写用户笔记。
 
 | 实验 | 你能观察到的差异 |
 | --- | --- |
@@ -109,22 +129,22 @@ node examples/lab.mjs
 | F2、T3 | 忽略旧回执仍可能留下旧文件，同一文档重新打开也能收到过期结果 |
 | P1 | 同名前缀、间接来源和过期预览如何影响发送范围 |
 | W4、H5 | 已有留白重复叠加，以及云测总览与单机结果不一致 |
+| W6 | 数字和字符串形式的同一焦点错误，以及不能吞掉的未知异常 |
+| 宫格、点击完成 | 同一组数据分别对照不同设备与不同工具版本的阈值 |
 
 这些实验检验的是简化模型。实际输入法、渲染、文件提供方、云测平台和真机行为要另行验证。每组的适用范围见[实验说明](references/evidence.md)。
 
-## 最近加入的排查案例
+## v0.3.0 更新了什么
+
+2026-12-21 · 本版新增 1 个专题、9 个编号场景和 3 组离线实验。
+
+- [华为量化要求](references/huawei-rules.md)区分设计标准、工具版本和项目观察，涵盖点击热区、手势、底部避让、折叠窗口、时延与图标资源。
 
 - [商家自检严重项复发](references/device.md#h7)从报告回查当前签包、合入提交和回归用例。
 - [重签包核验](references/device.md#h8)与[桌面启动对照](references/device.md#h9)分别记录输入输出参数和启动入口。
 - [搜索拒焦与弹层](references/window.md#refs-interaction)、[视频与 PDF](references/editor.md#e5)、[TaskPool 构建](references/performance.md#t4)附合成输入与复测边界。
 
-## v0.2.1 更新了什么
-
-2026-12-16 · 从 28 个编号场景扩充到 34 个，离线实验从 5 组增加到 8 组。
-
-- **云测与音频**　补充选机组合、报告终态、折叠屏录像判读，以及试听有播放状态却听不到声音的检查顺序。
-- **编辑与布局**　补充首次触屏落点、键盘收起后的浮层避让，以及布局树有完整文字但画面已截断的对照。
-- **平台回执**　用沙盒商品说明如何分别核对价格保存、审核和生效状态。
+[查看与 v0.2.1 的完整差异](https://github.com/Ray-7456/harmony-os-shishan-zhidian/compare/v0.2.1...v0.3.0)
 
 ## 证据范围与贡献
 

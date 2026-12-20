@@ -141,3 +141,43 @@ trial('H5  已执行项全通过仍可能有设备无结果', () => {
   assert.deepEqual(inspect(true, null, ['pass', 'warning', '--']),
     { waiting: false, rate: null, noResult: 1, warnings: 1 });
 });
+
+trial('W6  焦点拒绝要识别已知表示，未知错误继续抛出', () => {
+  function handleFocusError(error) {
+    if (error?.code === 150003 || error?.code === '150003') return 'rejected';
+    throw error;
+  }
+  for (const code of [150003, '150003']) {
+    assert.equal(handleFocusError({ code }), 'rejected');
+  }
+  for (const error of [{ code: '150003x' }, { code: 150002 }, new Error('unknown')]) {
+    assert.throws(() => handleFocusError(error), e => e === error);
+  }
+});
+
+trial('宫格  同一行图高分别对照大屏标准与适用的折叠设备体检', () => {
+  // 已知是单行宫格且两项都适用。两列都以屏高为分母。
+  const screen = 1000;
+  for (const [height, design, analyzer] of [
+    [99, false, false], [100, true, true], [400, true, true],
+    [401, true, false], [450, true, false], [500, true, false], [501, false, false]
+  ]) {
+    const ratio = height / screen;
+    assert.equal(ratio >= 0.1 && ratio <= 0.5, design);
+    assert.equal(ratio >= 0.1 && ratio <= 0.4, analyzer);
+  }
+});
+
+trial('点击完成  相同的离手时间，对照响应、完成与旧表', () => {
+  const release = 300;
+  function compare(firstChange, allPlaceholders) {
+    const response = firstChange - release;
+    const completion = allPlaceholders - release;
+    return [response <= 100, completion <= 900, completion <= 1600];
+  }
+  assert.deepEqual(compare(400, 1200), [true, true, true]);
+  assert.deepEqual(compare(401, 1201), [false, false, true]);
+  assert.deepEqual(compare(390, 1300), [true, false, true]);
+  assert.deepEqual(compare(390, 1900), [true, false, true]);
+  assert.deepEqual(compare(390, 1901), [true, false, false]);
+});
