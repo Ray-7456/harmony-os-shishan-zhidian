@@ -8,12 +8,13 @@
 
 **[下载 Skill · v0.2.1](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.2.1/harmonyos-deveco-field-guide-v0.2.1.zip)**　·　[下载单篇 Markdown](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.2.1/HarmonyOS-DevEco-Guide-v0.2.1.md)　·　[查看更新](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/tag/v0.2.1)　·　[MIT](LICENSE)
 
-HarmonyOS Stage · ArkTS / ArkUI · 10 个专题 · 34 个编号场景 · 8 组离线实验
+HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 34 个编号场景 · 8 组离线实验
 
 ## ![小虫](assets/bug.svg) 你卡在哪一步？
 
 | 你遇到的现象 | 先检查什么 | 去哪里看 |
 | --- | --- | --- |
+| 开发前要给按钮留多大热区，折叠屏宫格该按 40% 还是 50% | 对照设备、窗口、标准条款和体检工具版本 | [华为量化要求与边界样例](references/huawei-rules.md) |
 | 复制了示例，TypeScript 测试能跑，ArkTSCheck 报错 | 正在构建的 product、实际导入、SDK 声明与规则名 | [工程与语言 A1–A3](references/arkts.md) |
 | IDE 能编译，终端找不到 Java，换了工作树还拿到旧包 | 包装脚本从哪里算工程根，最终进程在哪里运行 | [DevEco 与 Hvigor B1–B3](references/deveco.md) |
 | HDC 断连、折叠机不可选、云测有警告、试听没声音 | 连接、安装、应用进程和各机型实际执行结果 | [设备与云测 H1–H6](references/device.md) |
@@ -46,7 +47,7 @@ HarmonyOS Stage · ArkTS / ArkUI · 10 个专题 · 34 个编号场景 · 8 组�
 
 ### 直接阅读
 
-点上方目录即可。想离线翻阅可下载单篇 Markdown，包含十个专题。阅读不需要开发环境、模型密钥或原项目。单篇版供人阅读，安装 Agent 请用 ZIP。
+上方目录包含最新专题。v0.2.1 的单篇 Markdown 下载版收录当时的十个专题。阅读不需要开发环境、模型密钥或原项目。单篇版供人阅读，安装 Agent 请用 ZIP。
 
 ### 作为 Agent Skill
 
@@ -58,7 +59,7 @@ HarmonyOS Stage · ArkTS / ArkUI · 10 个专题 · 34 个编号场景 · 8 组�
 .agents/skills/harmonyos-deveco-field-guide/
 ├── SKILL.md              入口与问题分流
 ├── agents/openai.yaml    展示信息
-├── references/           十个专题
+├── references/           按任务查询的专题
 ├── examples/lab.mjs      可选的离线实验
 ├── assets/               像素图标
 ├── README.md

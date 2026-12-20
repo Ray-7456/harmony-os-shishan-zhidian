@@ -13,6 +13,7 @@ description: 用于开发、排错和审查 HarmonyOS 鸿蒙 Stage 应用。处�
 
 | 现象或任务 | 入口 | 第一项分流 |
 | --- | --- | --- |
+| 开发前核对热区、底部避让、折叠布局、时延、图标或体检阈值 | [华为量化要求](references/huawei-rules.md) | 查条款、设备窗口、工具版本、量纲和比较边界 |
 | 接手工程、ArkTSCheck、示例抄来编不过 | [工程与语言](references/arkts.md) | 当前产品用哪个 SDK，报错发生在哪个阶段 |
 | IDE 绿、终端红、旧包、签名或磁盘增长 | [构建](references/deveco.md) | 入口实际落在哪个工程 |
 | HDC 断连、装后没变化、切屏崩、录屏 | [设备](references/device.md) | 主机、连接、进程谁先失效 |
