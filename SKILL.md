@@ -13,6 +13,10 @@ description: 用于开发、排错和审查 HarmonyOS 鸿蒙 Stage 应用。按�
 
 | 现象或任务 | 入口 | 第一项分流 |
 | --- | --- | --- |
+| ArkWeb 小数触区、键盘抢焦、开合后阅读漂移 | [窗口 W9–W12](references/window.md#w9) | 区分输入归属、重排回调、CSS px 与原生 vp |
+| 超长文档卡死、撤销跳末尾、链接搜到却无高亮 | [正文 E7–E9](references/editor.md#e7) 与 [性能 T5](references/performance.md#t5) | 先分开验证文件内容与可见落点 |
+| 另存遇到空文件、沙盒确认重复 | [另存 F4](references/storage.md#f4) 与 [沙盒 S1](references/evidence.md#s1) | 核对授权目标、会话与请求身份 |
+| 组件 key 冲突、Builder 显示旧标签 | [组件 A4–A5](references/arkts.md#a4) | 分开检查继承签名与状态依赖 |
 | 开发前核对热区、底部避让、折叠布局、时延、图标或体检阈值 | [华为量化要求](references/huawei-rules.md) | 查条款、设备窗口、工具版本、量纲和比较边界 |
 | 接手工程、ArkTSCheck、示例抄来编不过 | [工程与语言](references/arkts.md) | 当前产品用哪个 SDK，报错发生在哪个阶段 |
 | IDE 绿、终端红、旧包、签名或磁盘增长 | [构建](references/deveco.md) | 入口实际落在哪个工程 |

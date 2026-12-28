@@ -6,24 +6,31 @@
 
 这里记录了一个本地优先笔记应用在手机、平板、折叠屏和二合一设备上的开发经验。每篇从用户能看见的现象出发，给出第一处值得检查的状态、能推翻当前猜测的对照，以及修完后要再走一遍的操作。
 
+**主分支比 v0.3.0 多了 12 个场景、5 组实验。** [下载当前源码](https://github.com/Ray-7456/harmony-os-shishan-zhidian/archive/refs/heads/main.zip) 后运行 `node examples/lab.mjs`。下方正式版附件保留发布时的 43 个场景与 11 组实验。
+
+- [首行撤销，为什么视图跳到文末？](references/editor.md#e8) 先验文件，再看哪次回传取消了光标恢复。
+- [导入完成后，点开第一篇就卡住](references/performance.md#t5)。把同一份长文分别放进批量解析、冷启动和手动打开三条路径。
+- [另存时已经有一个空文件](references/storage.md#f4)。用已有空文件和非空文件验证覆盖保护。
+- [48 像素怎么量出了 47.993423？](references/window.md#w12) 用七个对照按钮区分网页测量误差与实际布局缩窄。
+
 **[下载 Skill · v0.3.0](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.3.0/harmonyos-deveco-field-guide-v0.3.0.zip)**　·　[下载单篇 Markdown](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.3.0/HarmonyOS-DevEco-Guide-v0.3.0.md)　·　[查看更新](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/tag/v0.3.0)　·　[MIT](LICENSE)
 
-HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 43 个编号场景 · 11 组离线实验
+HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 55 个编号场景 · 16 组离线实验
 
 ## ![小虫](assets/bug.svg) 你卡在哪一步？
 
 | 你遇到的现象 | 先检查什么 | 去哪里看 |
 | --- | --- | --- |
 | 开发前要给按钮留多大热区，折叠屏宫格该按 40% 还是 50% | 对照设备、窗口、标准条款和体检工具版本 | [华为量化要求与边界样例](references/huawei-rules.md) |
-| 复制了示例，TypeScript 测试能跑，ArkTSCheck 报错 | 正在构建的 product、实际导入、SDK 声明与规则名 | [工程与语言 A1–A3](references/arkts.md) |
+| 复制了示例，TypeScript 测试能跑，ArkTSCheck 报错 | 正在构建的 product、实际导入、SDK 声明与规则名 | [工程与语言 A1–A5](references/arkts.md) |
 | IDE 能编译，终端找不到 Java，换了工作树还拿到旧包 | 包装脚本从哪里算工程根，最终进程在哪里运行 | [DevEco 与 Hvigor B1–B3](references/deveco.md) |
 | 自检旧问题复发、签包校验失败、云测有警告或启动画面异常 | 报告和当前候选包是否对应，实际设备执行到哪一步 | [设备、云测与自检 H1–H9](references/device.md) |
 | 悬浮栏没光、隐藏后还能点、关闭搜索后选错页 | 材质类型、后代命中和页面选择分别记录 | [HdsTabs 导航 D1–D4](references/dock.md) |
-| 键盘遮住输入框、列表掉焦、展开后按钮贴底或截字 | 实际窗口、焦点归属、系统避让与容器已有间距 | [窗口与键盘 W1–W8](references/window.md) |
-| 正文串文、首字错位、视频回退黑屏、PDF 高亮消失 | 先区分正文写入、播放器实例切换和文档重绘 | [编辑器与附件 E1–E6](references/editor.md) |
-| 选完目录能读，重启失权，或保存后文字倒退 | URI 授权、文件身份、写入顺序与独立回读 | [文件与保存 F1–F3](references/storage.md) |
+| 键盘遮住输入框、列表掉焦、展开后按钮贴底或截字 | 实际窗口、焦点归属、系统避让与容器已有间距 | [窗口与键盘 W1–W12](references/window.md) |
+| 正文串文、首字错位、视频回退黑屏、PDF 高亮消失 | 先区分正文写入、播放器实例切换和文档重绘 | [编辑器与附件 E1–E9](references/editor.md) |
+| 选完目录能读，重启失权，或保存后文字倒退 | URI 授权、文件身份、写入顺序与独立回读 | [文件与保存 F1–F4](references/storage.md) |
 | 私有内容出现在 AI 摘要里，切篇后旧回答覆盖新回答 | 派生来源、实际请求内容、接收方与结果归属 | [端侧数据 P1–P3](references/data.md) |
-| 加了 TaskPool 还是卡，或 ArkTS 构建拒绝并发入口 | 编译失败先查并发入口引用，卡顿再分段计时 | [异步与性能 T1–T4](references/performance.md) |
+| 加了 TaskPool 还是卡，或 ArkTS 构建拒绝并发入口 | 编译失败先查并发入口引用，卡顿再分段计时 | [异步与性能 T1–T5](references/performance.md) |
 | 想写复现报告，或分不清 IAP 价格回执与商品状态 | 哪项证据能支持哪条结论，还缺什么对照 | [复验与贡献模板](references/evidence.md) |
 
 刚接手工程，建议从 [A1 找实际入口](references/arkts.md) 开始，接着用 [B2 对照工作树](references/deveco.md)，最后按 [H1 核实设备上的包](references/device.md)。
@@ -59,7 +66,7 @@ HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 43 个编号场景 · 11 组
 
 ### 直接阅读
 
-单篇 Markdown 收录本版全部 11 个专题，目录可在支持 HTML 锚点的阅读器中跳转。阅读不需要开发环境、模型密钥或原项目。单篇版供人阅读，安装 Agent 请用 ZIP。
+正式版单篇 Markdown 收录 v0.3.0 的全部 11 个专题，目录可在支持 HTML 锚点的阅读器中跳转。阅读不需要开发环境、模型密钥或原项目。单篇版供人阅读，安装 Agent 请用 ZIP。
 
 ### 作为 Agent Skill
 
@@ -121,10 +128,12 @@ HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 43 个编号场景 · 11 组
 node examples/lab.mjs
 ```
 
-预期输出 **11 行 PASS**。脚本只在内存中使用虚构数据，不联网、不访问设备、不读写用户笔记。
+主分支预期输出 **16 行 PASS**，v0.3.0 安装包输出 11 行。脚本只在内存中使用虚构数据，不联网、不访问设备、不读写用户笔记。
 
 | 实验 | 你能观察到的差异 |
 | --- | --- |
+| E8、W11 | 程序回传和用户手势怎样改变光标与阅读位置 |
+| W12、F4、S1 | 小数测量、空目标保护和按订单合并在途请求 |
 | E1、E2、E4 | 清空被拒后继续输入，临时拼音与正式英文，以及中文和表情在 UTF-8 与 UTF-16 下的位置差异 |
 | F2、T3 | 忽略旧回执仍可能留下旧文件，同一文档重新打开也能收到过期结果 |
 | P1 | 同名前缀、间接来源和过期预览如何影响发送范围 |
@@ -133,6 +142,16 @@ node examples/lab.mjs
 | 宫格、点击完成 | 同一组数据分别对照不同设备与不同工具版本的阈值 |
 
 这些实验检验的是简化模型。实际输入法、渲染、文件提供方、云测平台和真机行为要另行验证。每组的适用范围见[实验说明](references/evidence.md)。
+
+## 主分支新增场景
+
+| 专题 | 可复查的问题 |
+| --- | --- |
+| [组件 A4–A5](references/arkts.md#a4) | 私有成员撞名、展开后仍显示旧标签 |
+| [正文 E7–E9](references/editor.md#e7) | 隐藏链接与闭符号、撤销落点、同名待办与驻留预览 |
+| [窗口 W9–W12](references/window.md#w9) | 查找抢焦、工具栏预算、阅读漂移、ArkWeb 触区 |
+| [文件 F4](references/storage.md#f4) · [性能 T5](references/performance.md#t5) | 另存空目标、超长正文的挂载代价 |
+| [沙盒 S1](references/evidence.md#s1) | 异步查单期间退出、同笔确认和新续订的区别 |
 
 ## v0.3.0 更新了什么
 

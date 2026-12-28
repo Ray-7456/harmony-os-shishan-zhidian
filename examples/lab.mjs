@@ -181,3 +181,84 @@ trial('点击完成  相同的离手时间，对照响应、完成与旧表', ()
   assert.deepEqual(compare(390, 1900), [true, false, true]);
   assert.deepEqual(compare(390, 1901), [true, false, false]);
 });
+
+trial('E8  同文回传保留撤销落点，真实输入和换篇取消恢复', () => {
+  function restore(events, naive = false) {
+    let session = 1, interaction = 0;
+    const request = { session, interaction, offset: 11 };
+    for (const e of events) {
+      if (e === 'switch') session++;
+      else if (naive || e !== 'echo') interaction++;
+    }
+    return session === request.session && interaction === request.interaction ? request.offset : null;
+  }
+  assert.equal(restore(['echo'], true), null);
+  assert.equal(restore(['echo']), 11);
+  for (const event of ['edit', 'touch', 'compose', 'switch']) {
+    assert.equal(restore(['echo', event]), null);
+  }
+});
+
+trial('W11  恢复回调重取行首，第三种栏宽才暴露漂移', () => {
+  const lineStart = (pos, width) => Math.floor(pos / width) * width;
+  const original = lineStart(103, 10);
+  const restored = lineStart(original, 12);
+  assert.equal(restored, 96);
+  assert.equal(lineStart(restored, 4), 96);
+  assert.equal(lineStart(original, 4), 100);
+  // 同样的位置由手势到达，应允许建立新锚点。
+  const anchor = (source, pos) => source === 'restore' && pos === restored ? original : pos;
+  assert.equal(anchor('drag', 96), 96);
+  assert.equal(anchor('restore', 96), 100);
+  assert.equal(anchor('restore', 84), 84);
+});
+
+trial('W12  小数像素与真正偏小的触区分别判定', () => {
+  const heights = [46, 47, 47.993423, 49, 50, 47.993423, 47.993423];
+  const small = h => h + 1 / 64 < 48;
+  assert.equal(heights.filter(h => h < 48).length, 5);
+  assert.deepEqual(heights.filter(small), [46, 47]);
+  assert.equal(small(47.9), true);
+  assert.equal(small(48 - 1 / 64), false);
+});
+
+trial('S1  三次重叠确认与一笔续订，失败后可以重试', () => {
+  const pending = new Map();
+  let sent = 0;
+  function begin(owner, order) {
+    const key = JSON.stringify([owner, order]);
+    if (!pending.has(key)) pending.set(key, { attempt: ++sent, key });
+    return pending.get(key);
+  }
+  function finish(request) {
+    if (pending.get(request.key) === request) pending.delete(request.key);
+  }
+  const first = begin('A', 1);
+  assert.equal(begin('A', 1), first);
+  assert.equal(begin('A', 1), first);
+  assert.notEqual(begin('A', 2), first);
+  assert.equal(sent, 2);
+  finish(first);
+  const retry = begin('A', 1);
+  assert.notEqual(retry, first);
+  finish(first);
+  assert.equal(begin('A', 1), retry);
+  assert.notEqual(begin('B', 1), retry);
+});
+
+trial('F4  先截断再检查会把已有内容误认成空文件', () => {
+  const decide = (size, authorized, knownNew) =>
+    authorized && knownNew && size === 0 ? 'write' : 'preserve';
+  assert.equal(decide(45, true, true), 'preserve');
+  assert.equal(decide(0, true, false), 'preserve');
+  assert.equal(decide(0, false, true), 'preserve');
+  assert.equal(decide(0, true, true), 'write');
+  // 错误示范：按截断后的大小推断它是刚刚创建的。
+  function unsafeOpen(file) {
+    file.size = 0;
+    return decide(file.size, true, file.size === 0);
+  }
+  const existing = { size: 45 };
+  assert.equal(unsafeOpen(existing), 'write');
+  assert.equal(existing.size, 0);
+});

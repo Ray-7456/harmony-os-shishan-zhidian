@@ -40,3 +40,13 @@
 建立 `A/计划.md`、`B/计划.md` 与来源 `记录.md`。在来源里选 B，保存后同时核对原文链接、解析后的目标身份、B 的反向引用和返回位置。再改名、移动、删除 B 并在原路径建同名文档。不要凭文件名把旧身份交给新文档。格式允许相对路径时按该格式解析，歧义无法消除就让用户选择。跨端项目用同一组合成输入和事先审定的预期结果比较，不要用待测实现重写预期。
 
 来源　[文档选择器](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-file-picker) · [授权持久化](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/file-persistpermission) · [fileShare](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-fileshare)。工坊 `features/componentlibrary/src/main/ets/componentdetailview/documentviewpicker/component/DocumentViewPickerBuilder.ets` 可对照选择动作。保存与链接两节是应用设计实验。
+
+<a id="f4"></a>
+
+## F4　另存新文件却报同名，目录里多出一个空文件
+
+**API 26 手机模拟器观察**　通过文档选择器另存一份小型 CSV，临时文件移入时报同名，授权目标已存在且为零字节。查询目录选择能力、设置 autoCreateEmptyFile=false 在该组合下都没消除现象。另一个提供方可能完全不同。
+
+先在隔离目录分别试新名称、已有非空文件、已有空文件和取消。记录授权对象、返回时大小、写入字节数及独立读回结果。应用样例仅对本次授权目标非截断打开，核对操作归属、普通文件及长度，再处理短写并导回核验。
+
+**零字节不能证明是本次新建。** 若无法确认覆盖意图或无法排除竞争写入，保留源文件并提示重新选名。不要先截断再查大小，也不要在失败清理时删除来历不明的空文件。已有空文件和竞争场景尚无真机结论。

@@ -45,3 +45,19 @@ function makeRow(id: string, title: string): RowInfo {
 先把要证明的命题缩到一个调用。比如“列表的键稳定后焦点能否保住”，先在同一父容器和相同输入法下改变键，再查父分支是否整体替换。比如“HDS 材质能否用”，先查准确字段与设备，再对照样例的能力判断。单纯增加运行时条件，无法让旧编译器识别不存在的导入。涉及多版本时，按工程已有的兼容方案隔离依赖，用最低支持组合实际构建和运行。
 
 来源　[华为 ArkTS 适配规则](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/typescript-to-arkts-migration-guide)（按上表规则名检索） · [HarmonyOS 代码工坊](https://gitcode.com/HarmonyOS_Samples/sample_in_harmonyos)（查对应分支与示例工程版本）。
+
+<a id="a4"></a>
+
+## A4　私有成员也会撞上组件接口
+
+**编译对照**　在 API 26 的 @Component struct 中分别声明私有字段 key 和无参方法 key()。预览构建报 10505001，诊断指向 CustomComponent 的 key(value: string) 与 CommonAttribute 返回值。把业务名改成 storeKey，再构建同一产品。两处通过只说明这次命名冲突消失。普通数据对象属性、ForEach 的键与组件成员分开检查。
+
+<a id="a5"></a>
+
+## A5　面板展开了，按钮还写着展开
+
+**模拟器观察**　同一 @Builder 调用接收条件表达式生成的标签，状态翻转后面板已展开，按钮仍是旧文字。先在调用处同时画状态和标签，再用 if/else 两支分别传常量。比较展开、收起、再展开。另测列表成员变动，以及忙碌状态一直为真、内部阶段已经变化的场景。
+
+侧栏开关为真、实际占宽仍为零时，再检查子组件是否只从回调读布局会话。把真正决定渲染的变化作为可观察输入传入，对照首次打开与手动关开。不要为刷新标签随意重建输入框，也不能由个例推断所有 Builder 参数都不更新。
+
+**两个全屏入口**　在同一宿主叠加两个 bindContentCover 后，一个入口点击无响应。先单独保留各自绑定，再分到两个稳定宿主，交替开关并检查返回。控制状态已变化但内容没出现时，这组对照比重复改点击回调更有用。
