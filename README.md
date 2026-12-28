@@ -6,16 +6,16 @@
 
 这里记录了一个本地优先笔记应用在手机、平板、折叠屏和二合一设备上的开发经验。每篇从用户能看见的现象出发，给出第一处值得检查的状态、能推翻当前猜测的对照，以及修完后要再走一遍的操作。
 
-**主分支比 v0.3.0 多了 12 个场景、5 组实验。** [下载当前源码](https://github.com/Ray-7456/harmony-os-shishan-zhidian/archive/refs/heads/main.zip) 后运行 `node examples/lab.mjs`。下方正式版附件保留发布时的 43 个场景与 11 组实验。
+**[下载 Skill · v0.4.0](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.4.0/harmonyos-deveco-field-guide-v0.4.0.zip)**　·　[下载单篇 Markdown](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.4.0/HarmonyOS-DevEco-Guide-v0.4.0.md)　·　[查看更新](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/tag/v0.4.0)　·　[MIT](LICENSE)
+
+HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 55 个编号场景 · 16 组离线实验
+
+### v0.4.0 亮点 · 新增 12 个场景和 5 组离线实验
 
 - [首行撤销，为什么视图跳到文末？](references/editor.md#e8) 先验文件，再看哪次回传取消了光标恢复。
 - [导入完成后，点开第一篇就卡住](references/performance.md#t5)。把同一份长文分别放进批量解析、冷启动和手动打开三条路径。
 - [另存时已经有一个空文件](references/storage.md#f4)。用已有空文件和非空文件验证覆盖保护。
 - [48 像素怎么量出了 47.993423？](references/window.md#w12) 用七个对照按钮区分网页测量误差与实际布局缩窄。
-
-**[下载 Skill · v0.3.0](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.3.0/harmonyos-deveco-field-guide-v0.3.0.zip)**　·　[下载单篇 Markdown](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.3.0/HarmonyOS-DevEco-Guide-v0.3.0.md)　·　[查看更新](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/tag/v0.3.0)　·　[MIT](LICENSE)
-
-HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 55 个编号场景 · 16 组离线实验
 
 ## ![小虫](assets/bug.svg) 你卡在哪一步？
 
@@ -66,7 +66,7 @@ HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 55 个编号场景 · 16 组
 
 ### 直接阅读
 
-正式版单篇 Markdown 收录 v0.3.0 的全部 11 个专题，目录可在支持 HTML 锚点的阅读器中跳转。阅读不需要开发环境、模型密钥或原项目。单篇版供人阅读，安装 Agent 请用 ZIP。
+正式版单篇 Markdown 收录 v0.4.0 的全部 11 个专题，目录可在支持 HTML 锚点的阅读器中跳转。阅读不需要开发环境、模型密钥或原项目。单篇版供人阅读，安装 Agent 请用 ZIP。
 
 ### 作为 Agent Skill
 
@@ -128,7 +128,7 @@ HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 55 个编号场景 · 16 组
 node examples/lab.mjs
 ```
 
-主分支预期输出 **16 行 PASS**，v0.3.0 安装包输出 11 行。脚本只在内存中使用虚构数据，不联网、不访问设备、不读写用户笔记。
+预期输出 **16 行 PASS**。脚本只在内存中使用虚构数据，不联网、不访问设备、不读写用户笔记。
 
 | 实验 | 你能观察到的差异 |
 | --- | --- |
@@ -143,7 +143,7 @@ node examples/lab.mjs
 
 这些实验检验的是简化模型。实际输入法、渲染、文件提供方、云测平台和真机行为要另行验证。每组的适用范围见[实验说明](references/evidence.md)。
 
-## 主分支新增场景
+## v0.4.0 新增场景
 
 | 专题 | 可复查的问题 |
 | --- | --- |
@@ -153,7 +153,13 @@ node examples/lab.mjs
 | [文件 F4](references/storage.md#f4) · [性能 T5](references/performance.md#t5) | 另存空目标、超长正文的挂载代价 |
 | [沙盒 S1](references/evidence.md#s1) | 异步查单期间退出、同笔确认和新续订的区别 |
 
-## v0.3.0 更新了什么
+新增实验 E8、W11、W12、F4、S1 可直接用 Node.js 22 运行。它们分别检查撤销落点、阅读漂移、小数触区、文件保护和重复请求。
+
+[查看与 v0.3.0 的完整差异](https://github.com/Ray-7456/harmony-os-shishan-zhidian/compare/v0.3.0...v0.4.0)
+
+<details>
+<summary>回看 v0.3.0 的更新</summary>
+
 
 2026-12-21 · 本版新增 1 个专题、9 个编号场景和 3 组离线实验。
 
@@ -164,6 +170,8 @@ node examples/lab.mjs
 - [搜索拒焦与弹层](references/window.md#refs-interaction)、[视频与 PDF](references/editor.md#e5)、[TaskPool 构建](references/performance.md#t4)附合成输入与复测边界。
 
 [查看与 v0.2.1 的完整差异](https://github.com/Ray-7456/harmony-os-shishan-zhidian/compare/v0.2.1...v0.3.0)
+
+</details>
 
 ## 证据范围与贡献
 
