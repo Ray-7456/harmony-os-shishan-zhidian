@@ -262,3 +262,56 @@ trial('F4  先截断再检查会把已有内容误认成空文件', () => {
   assert.equal(unsafeOpen(existing), 'write');
   assert.equal(existing.size, 0);
 });
+
+trial('E10  回填回声与主动改字走不同的返回路径', () => {
+  function back(events, naive = false) {
+    const original = '采购清单';
+    const restored = '加一列单价';
+    let automatic = true, draft = restored;
+    for (const event of events) {
+      if (event.session !== 2) continue;
+      draft = event.value;
+      if (naive || draft !== restored) automatic = false;
+    }
+    return automatic ? original : draft;
+  }
+  const echo = { session: 2, value: '加一列单价' };
+  const edit = { session: 2, value: '再加总价' };
+  assert.equal(back([], true), '采购清单');
+  assert.equal(back([echo], true), '加一列单价');
+  assert.equal(back([echo]), '采购清单');
+  assert.equal(back([echo, edit]), '再加总价');
+  assert.equal(back([edit, echo]), '加一列单价');
+  assert.equal(back([{ ...edit, session: 1 }]), '采购清单');
+});
+
+trial('W13  保存提示出现后仍能找到同组主操作', () => {
+  // 简化单列模型，字段已可见。仅判断是否还需露出按钮。
+  function reveal(rows, edge = 360, emptyOnly = false) {
+    const top = 280;
+    let bottom = top + 40, skipped = 0;
+    for (const row of rows) {
+      if (row.kind === 'primary') {
+        const end = bottom + row.height;
+        return end > edge && end - top <= edge - 16;
+      }
+      if (row.kind !== 'status' || row.interactive || row.children ||
+          row.height > 48 || ++skipped > 2 || (emptyOnly && row.text)) return false;
+      bottom += row.height;
+    }
+    return false;
+  }
+  const save = { kind: 'primary', height: 48 };
+  const status = { kind: 'status', text: '已保存', height: 24 };
+  assert(reveal([{ ...status, text: '' }, save], 360, true));
+  assert(!reveal([status, save], 360, true));
+  assert(reveal([status, save]));
+  assert(reveal([status, { ...status, height: 48 }, save]));
+  assert(!reveal([status, save], 392));
+  assert(!reveal([status, { ...save, height: 300 }]));
+  for (const row of [{ kind: 'field' }, { kind: 'delete' }, { ...status, interactive: true },
+    { ...status, children: true }, { ...status, height: 49 }]) {
+    assert(!reveal([row, save]));
+  }
+  assert(!reveal([status, status, status, save]));
+});

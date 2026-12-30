@@ -8,7 +8,15 @@
 
 **[下载 Skill · v0.4.0](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.4.0/harmonyos-deveco-field-guide-v0.4.0.zip)**　·　[下载单篇 Markdown](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/download/v0.4.0/HarmonyOS-DevEco-Guide-v0.4.0.md)　·　[查看更新](https://github.com/Ray-7456/harmony-os-shishan-zhidian/releases/tag/v0.4.0)　·　[MIT](LICENSE)
 
-HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 55 个编号场景 · 16 组离线实验
+主分支 · HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 59 个编号场景 · 18 组离线实验
+
+### 主分支比 v0.4.0 多了什么？
+
+- [保存提示挤掉按钮](references/window.md#w13)和[返回两层丢失原始草稿](references/editor.md#e10)各有一组离线对照。前者要留在原页再输入，后者要在两次返回之间补一次回调。
+- [布局树可读但画面全黑](references/device.md#h10)和[快速重开后主线程阻塞](references/performance.md#t6)各出现过一次。两例列出如何留证、哪些猜测还不能成立。
+- [组件标签复测](references/arkts.md#a5)补充了弹层更换标题后核对右上角操作的方法。
+
+需要以上内容请[下载主分支源码](https://github.com/Ray-7456/harmony-os-shishan-zhidian/archive/refs/heads/main.zip)。上方 v0.4.0 附件保留发布时的 55 个场景和 16 组实验。
 
 ### v0.4.0 亮点 · 新增 12 个场景和 5 组离线实验
 
@@ -24,13 +32,13 @@ HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 55 个编号场景 · 16 组
 | 开发前要给按钮留多大热区，折叠屏宫格该按 40% 还是 50% | 对照设备、窗口、标准条款和体检工具版本 | [华为量化要求与边界样例](references/huawei-rules.md) |
 | 复制了示例，TypeScript 测试能跑，ArkTSCheck 报错 | 正在构建的 product、实际导入、SDK 声明与规则名 | [工程与语言 A1–A5](references/arkts.md) |
 | IDE 能编译，终端找不到 Java，换了工作树还拿到旧包 | 包装脚本从哪里算工程根，最终进程在哪里运行 | [DevEco 与 Hvigor B1–B3](references/deveco.md) |
-| 自检旧问题复发、签包校验失败、云测有警告或启动画面异常 | 报告和当前候选包是否对应，实际设备执行到哪一步 | [设备、云测与自检 H1–H9](references/device.md) |
+| 自检旧问题复发、签包校验失败、云测有警告或启动画面异常 | 报告和当前候选包是否对应，实际设备执行到哪一步 | [设备、云测与自检 H1–H10](references/device.md) |
 | 悬浮栏没光、隐藏后还能点、关闭搜索后选错页 | 材质类型、后代命中和页面选择分别记录 | [HdsTabs 导航 D1–D4](references/dock.md) |
-| 键盘遮住输入框、列表掉焦、展开后按钮贴底或截字 | 实际窗口、焦点归属、系统避让与容器已有间距 | [窗口与键盘 W1–W12](references/window.md) |
-| 正文串文、首字错位、视频回退黑屏、PDF 高亮消失 | 先区分正文写入、播放器实例切换和文档重绘 | [编辑器与附件 E1–E9](references/editor.md) |
+| 键盘遮住输入框、列表掉焦、展开后按钮贴底或截字 | 实际窗口、焦点归属、系统避让与容器已有间距 | [窗口与键盘 W1–W13](references/window.md) |
+| 正文串文、首字错位、视频回退黑屏、PDF 高亮消失 | 先区分正文写入、播放器实例切换和文档重绘 | [编辑器与附件 E1–E10](references/editor.md) |
 | 选完目录能读，重启失权，或保存后文字倒退 | URI 授权、文件身份、写入顺序与独立回读 | [文件与保存 F1–F4](references/storage.md) |
 | 私有内容出现在 AI 摘要里，切篇后旧回答覆盖新回答 | 派生来源、实际请求内容、接收方与结果归属 | [端侧数据 P1–P3](references/data.md) |
-| 加了 TaskPool 还是卡，或 ArkTS 构建拒绝并发入口 | 编译失败先查并发入口引用，卡顿再分段计时 | [异步与性能 T1–T5](references/performance.md) |
+| 加了 TaskPool 还是卡，或 ArkTS 构建拒绝并发入口 | 编译失败先查并发入口引用，卡顿再分段计时 | [异步与性能 T1–T6](references/performance.md) |
 | 想写复现报告，或分不清 IAP 价格回执与商品状态 | 哪项证据能支持哪条结论，还缺什么对照 | [复验与贡献模板](references/evidence.md) |
 
 刚接手工程，建议从 [A1 找实际入口](references/arkts.md) 开始，接着用 [B2 对照工作树](references/deveco.md)，最后按 [H1 核实设备上的包](references/device.md)。
@@ -128,10 +136,11 @@ HarmonyOS Stage · ArkTS / ArkUI · 11 个专题 · 55 个编号场景 · 16 组
 node examples/lab.mjs
 ```
 
-预期输出 **16 行 PASS**。脚本只在内存中使用虚构数据，不联网、不访问设备、不读写用户笔记。
+主分支预期输出 **18 行 PASS**，v0.4.0 安装包输出 16 行。脚本只在内存中使用虚构数据，不联网、不访问设备、不读写用户笔记。
 
 | 实验 | 你能观察到的差异 |
 | --- | --- |
+| E10、W13 | 同值回填与主动编辑、首次保存与再次编辑的区别 |
 | E8、W11 | 程序回传和用户手势怎样改变光标与阅读位置 |
 | W12、F4、S1 | 小数测量、空目标保护和按订单合并在途请求 |
 | E1、E2、E4 | 清空被拒后继续输入，临时拼音与正式英文，以及中文和表情在 UTF-8 与 UTF-16 下的位置差异 |

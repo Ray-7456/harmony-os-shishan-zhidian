@@ -13,6 +13,8 @@ description: 用于开发、排错和审查 HarmonyOS 鸿蒙 Stage 应用。按�
 
 | 现象或任务 | 入口 | 第一项分流 |
 | --- | --- | --- |
+| 保存后再次输入挡住按钮、连退两层丢草稿 | [窗口 W13](references/window.md#w13) 与 [回填 E10](references/editor.md#e10) | 保留成功提示，模拟程序回填的同值回调 |
+| 布局树可读却黑屏、恢复后快速重开退出 | [画面 H10](references/device.md#h10) 与 [阻塞 T6](references/performance.md#t6) | 对齐整屏、进程、故障与读回证据，不凭单次记录定因 |
 | ArkWeb 小数触区、键盘抢焦、开合后阅读漂移 | [窗口 W9–W12](references/window.md#w9) | 区分输入归属、重排回调、CSS px 与原生 vp |
 | 超长文档卡死、撤销跳末尾、链接搜到却无高亮 | [正文 E7–E9](references/editor.md#e7) 与 [性能 T5](references/performance.md#t5) | 先分开验证文件内容与可见落点 |
 | 另存遇到空文件、沙盒确认重复 | [另存 F4](references/storage.md#f4) 与 [沙盒 S1](references/evidence.md#s1) | 核对授权目标、会话与请求身份 |
